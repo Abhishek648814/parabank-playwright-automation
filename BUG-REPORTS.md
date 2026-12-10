@@ -27,3 +27,30 @@ The automated successful-login test subsequently passed using the configured cre
 **Conclusion:**
 
 Further investigation is required before classifying this behavior as a confirmed application bug.
+
+
+## Bug 02: Zero-Amount Transfer to the Same Account Is Accepted
+
+**Status:** Reproduced  
+**Severity:** Medium (proposed)
+
+**Description:** ParaBank displays a successful transfer confirmation when a customer submits a zero-value transfer from an account to the same account.
+
+**Preconditions:**
+- Customer is logged in.
+- Account #61629 is available in both account dropdowns.
+
+**Steps to Reproduce:**
+1. Open Transfer Funds.
+2. Enter `0` as the amount.
+3. Select account #61629 as the source account.
+4. Select account #61629 as the destination account.
+5. Click Transfer.
+
+**Expected Result:** The application should reject the invalid transfer and display an appropriate validation message.
+
+**Actual Result:** The application displays `Transfer Complete!` and reports that `$0.00` was transferred from account #61629 to account #61629.
+
+**Evidence:** Reproduced manually and through Playwright automation in Chromium. The automated assertion failed because the success confirmation was present.
+
+**Impact:** The application accepts a transfer request that should be subject to validation. Further investigation is needed to determine whether this affects account balances or transaction records.
