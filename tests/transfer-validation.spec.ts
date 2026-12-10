@@ -34,7 +34,7 @@ test('Reject zero-amount transfer between the same account', async ({ page }) =>
 console.log('Current URL:', page.url());
 console.log('Page heading:', await page.locator('body').innerText());
 
-console.log('Current URL:', page.url());
+console.log('Current URL:', page.url()); 
 console.log('Page heading:', await page.locator('body').innerText());
 
     const pageText = await page.locator('body').innerText();
