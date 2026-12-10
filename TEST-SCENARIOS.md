@@ -12,6 +12,7 @@
 | TC-08 | Login API with invalid credentials | API rejects invalid credentials | Yes |
 | TC-09 | Transfer funds between valid accounts | API confirms successful transfer | Yes |
 | TC-10 | Verify Accounts Overview after login | Accounts Overview is displayed | Yes |
+| TC-11	| Submit a zero-amount transfer using the same source and destination account	Transfer should be rejected	ParaBank displays Transfer Complete!	Defect reproduced |Yes|
 
 ## Test Coverage
 
