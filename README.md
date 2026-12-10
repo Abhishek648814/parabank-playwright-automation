@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-An end-to-end test automation project built using Playwright and TypeScript to validate the functionality of the ParaBank demo banking application.
+A web and API test automation project developed using Playwright and TypeScript to test the ParaBank demo banking application.
 
-The project covers UI automation, API testing, positive and negative test scenarios, and basic regression testing.
+The project covers positive and negative test scenarios, UI automation, API testing, customer registration, login validation, and fund transfers.
 
 ## Technologies Used
 
@@ -22,7 +22,7 @@ The project covers UI automation, API testing, positive and negative test scenar
 - Successful customer login
 - Invalid login validation
 - Customer registration
-- Page element and navigation verification
+- Accounts Overview verification
 
 ### API Testing
 - Positive and negative API testing
@@ -39,20 +39,19 @@ parabank-automation/
 │
 ├── tests/
 │   ├── api-negative.spec.ts
-│   ├── css-selectors.spec.ts
-│   ├── example.spec.ts
 │   ├── fund-transfer-api.spec.ts
+│   ├── homepage.spec.ts
 │   ├── login.spec.ts
 │   ├── negative-login.spec.ts
 │   └── registration.spec.ts
 │
 ├── .gitignore
+├── AI-USAGE.md
 ├── package.json
 ├── package-lock.json
 ├── playwright.config.ts
-├── tsconfig.json
 ├── README.md
-└── AI-USAGE.md
+└── tsconfig.json
 ```
 
 ## Installation and Setup
@@ -61,19 +60,19 @@ parabank-automation/
 
 - Node.js
 - npm
-- Visual Studio Code
 - Git
+- Visual Studio Code
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Abhishek648814/parabank-playwright-automation.git
 ```
 
-### 2. Open the project
+### 2. Open the project folder
 
 ```bash
-cd parabank-automation
+cd parabank-playwright-automation
 ```
 
 ### 3. Install dependencies
@@ -90,14 +89,16 @@ npx playwright install
 
 ### 5. Configure environment variables
 
-Set your ParaBank demo credentials in PowerShell:
+The login and fund-transfer tests require ParaBank demo credentials.
+
+Set them in PowerShell:
 
 ```powershell
 $env:PARABANK_USERNAME = "your_username"
 $env:PARABANK_PASSWORD = "your_password"
 ```
 
-Never upload actual credentials to GitHub.
+Do not upload actual credentials to GitHub.
 
 ## Running Tests
 
@@ -139,27 +140,38 @@ Generate the HTML report:
 npm run test:report
 ```
 
-Playwright generates test reports containing execution results and failure information.
+Playwright generates HTML reports containing test execution results and failure details.
 
-## Learning Outcomes
+## Test Execution Results
 
-- Understanding Playwright fundamentals.
-- Writing automation scripts using TypeScript.
-- Working with locators and assertions.
-- Automating web application workflows.
-- Performing positive and negative testing.
-- Testing REST APIs.
-- Validating HTTP responses.
-- Working with environment variables.
-- Understanding basic regression testing.
+The project has been tested across three browser engines:
+
+- Chromium
+- Firefox
+- WebKit
+
+All 8 tests passed in each browser during the latest successful test runs.
+
+TypeScript compilation also completed successfully.
 
 ## Important Notes
 
-This project uses the public ParaBank demo application for educational purposes.
+- This project uses the public ParaBank demo application for educational purposes.
+- The fund-transfer test performs an actual transaction in the demo application and changes account balances.
+- The fund-transfer test currently uses account IDs configured in the test code. These accounts must exist for the test to pass.
+- The public demo environment may experience downtime or data resets. Test results depend on server availability and account data.
 
-The fund transfer test performs an actual transaction within the demo application and changes account balances.
+## Learning Outcomes
 
-The public demo environment may experience downtime or data resets. Test results may therefore depend on server availability and account data.
+- Playwright automation fundamentals
+- TypeScript basics for test automation
+- Locators and assertions
+- UI workflow automation
+- Positive and negative testing
+- REST API testing
+- HTTP response validation
+- Environment variable management
+- Cross-browser testing
 
 ## Author
 
