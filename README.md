@@ -1,21 +1,21 @@
 # ParaBank Automation Testing Project
 
-## Project Overview
+## 1. Project Overview
 
-A web and API test automation project developed using Playwright and TypeScript to test the ParaBank demo banking application.
+A web UI and API test automation project developed using Playwright and TypeScript to test the ParaBank demo banking application.
 
-The project covers positive and negative test scenarios, UI automation, API testing, customer registration, login validation, and fund transfers.
+The project covers positive and negative test scenarios, customer registration, login validation, API response validation, and fund transfers.
 
-## Technologies Used
+## 2. Technologies Used
 
 - Playwright
 - TypeScript
 - Node.js
 - REST API Testing
 - Visual Studio Code
-- Git and GitHub
+- GitHub
 
-## Features and Test Coverage
+## 3. Features and Test Coverage
 
 ### UI Automation
 - Homepage verification
@@ -32,10 +32,17 @@ The project covers positive and negative test scenarios, UI automation, API test
 - HTTP status code validation
 - XML response validation
 
-## Project Structure
+### Cross-Browser Testing
+
+The test suite is configured to run on:
+- Chromium
+- Firefox
+- WebKit
+
+## 4. Project Structure
 
 ```text
-parabank-automation/
+parabank-playwright-automation/
 │
 ├── tests/
 │   ├── api-negative.spec.ts
@@ -45,8 +52,11 @@ parabank-automation/
 │   ├── negative-login.spec.ts
 │   └── registration.spec.ts
 │
+├── .env.example
 ├── .gitignore
 ├── AI-USAGE.md
+├── BUG-REPORTS.md
+├── TEST-SCENARIOS.md
 ├── package.json
 ├── package-lock.json
 ├── playwright.config.ts
@@ -54,7 +64,7 @@ parabank-automation/
 └── tsconfig.json
 ```
 
-## Installation and Setup
+## 5. Installation and Setup
 
 ### Prerequisites
 
@@ -63,46 +73,48 @@ parabank-automation/
 - Git
 - Visual Studio Code
 
-### 1. Clone the repository
+### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/Abhishek648814/parabank-playwright-automation.git
 ```
 
-### 2. Open the project folder
+### Step 2: Open the project
 
 ```bash
 cd parabank-playwright-automation
 ```
 
-### 3. Install dependencies
+### Step 3: Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Install Playwright browsers
+### Step 4: Install Playwright browsers
 
 ```bash
 npx playwright install
 ```
 
-### 5. Configure environment variables
+### Step 5: Configure environment variables
 
 The login and fund-transfer tests require ParaBank demo credentials.
 
-Set them in PowerShell:
+Configure them in PowerShell:
 
 ```powershell
 $env:PARABANK_USERNAME = "your_username"
 $env:PARABANK_PASSWORD = "your_password"
 ```
 
-Do not upload actual credentials to GitHub.
+The `.env.example` file provides placeholder variable names.
 
-## Running Tests
+Never commit actual credentials to GitHub.
 
-Run all tests:
+## 6. Running Tests
+
+Run the complete test suite:
 
 ```bash
 npm test
@@ -120,6 +132,18 @@ Run tests with a visible browser:
 npm run test:headed
 ```
 
+Run UI-related tests:
+
+```bash
+npx playwright test tests/homepage.spec.ts tests/login.spec.ts tests/negative-login.spec.ts tests/registration.spec.ts
+```
+
+Run API-related tests:
+
+```bash
+npx playwright test tests/api-negative.spec.ts tests/fund-transfer-api.spec.ts
+```
+
 Run a specific test:
 
 ```bash
@@ -132,39 +156,59 @@ Check TypeScript compilation:
 npm run typecheck
 ```
 
-## Test Reports
+## 7. Test Data Management
 
-Generate the HTML report:
+- Login credentials are provided through environment variables.
+- The registration test generates a unique username using a timestamp.
+- The registration test uses predefined demo customer details.
+- The fund-transfer test currently uses account IDs configured in the test code.
+- The configured source and destination accounts must exist for the fund-transfer test to pass.
+
+## 8. Debugging
+
+To debug a specific test, use:
 
 ```bash
-npm run test:report
+npx playwright test tests/login.spec.ts --project=chromium --headed --debug
 ```
 
-Playwright generates HTML reports containing test execution results and failure details.
+To view the HTML test report:
 
-## Test Execution Results
+```bash
+npx playwright show-report
+```
 
-The project has been tested across three browser engines:
+The Playwright HTML report provides test execution results and failure details.
+
+## 9. Test Execution Results
+
+The project was executed across three browser engines:
 
 - Chromium
 - Firefox
 - WebKit
 
-All 8 tests passed in each browser during the latest successful test runs.
+The latest recorded execution completed with 8 tests passing in Chromium.
 
-TypeScript compilation also completed successfully.
+TypeScript compilation also completed successfully using:
 
-## Important Notes
+```bash
+npm run typecheck
+```
+
+## 10. Assumptions and Limitations
 
 - This project uses the public ParaBank demo application for educational purposes.
-- The fund-transfer test performs an actual transaction in the demo application and changes account balances.
-- The fund-transfer test currently uses account IDs configured in the test code. These accounts must exist for the test to pass.
-- The public demo environment may experience downtime or data resets. Test results depend on server availability and account data.
+- The demo application is an external service and may experience downtime or data resets.
+- Login and fund-transfer tests depend on valid demo credentials.
+- The fund-transfer test performs an actual transaction and changes demo account balances.
+- The fund-transfer test depends on the configured account IDs remaining available.
+- Test results may vary depending on the availability and behavior of the public demo application.
 
-## Learning Outcomes
+## 11. Learning Outcomes
 
 - Playwright automation fundamentals
-- TypeScript basics for test automation
+- TypeScript for test automation
 - Locators and assertions
 - UI workflow automation
 - Positive and negative testing
@@ -173,7 +217,7 @@ TypeScript compilation also completed successfully.
 - Environment variable management
 - Cross-browser testing
 
-## Author
+## 12. Author
 
 Abhishek Rathod
 
