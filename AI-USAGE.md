@@ -1,29 +1,31 @@
 # AI Usage
 
-I used ChatGPT as a learning assistant while working on this ParaBank automation project.
+I used ChatGPT as a learning and debugging assistant while developing this ParaBank automation project.
 
-Since I was learning Playwright and TypeScript, I sometimes needed help understanding code, fixing errors and learning how automation testing works.
+As I was learning Playwright and TypeScript, I used AI assistance to understand concepts, troubleshoot errors, improve test scripts, and learn automation testing practices.
 
-## Where I Used AI Help
+## Where I Used AI Assistance
 
 - Understanding Playwright commands and locators.
-- Learning how to write test scripts using TypeScript.
-- Understanding the difference between UI testing and API testing.
-- Getting help when my test cases failed.
+- Learning TypeScript syntax for automation scripts.
+- Understanding the differences between UI testing and API testing.
+- Troubleshooting test failures and debugging errors.
 - Understanding HTTP status codes and API responses.
-- Learning how to write test cases and bug reports.
+- Learning how to structure test cases and validate application behavior.
 
 ## How I Verified the Work
 
-I did not rely only on the suggested code.
+I executed the test scripts locally using VS Code and reviewed the results.
 
-I ran the test scripts in VS Code and checked the results against the ParaBank demo application.
+I also checked application behavior against the ParaBank demo website and investigated errors before making corrections.
 
-When I encountered errors, I tried to understand what caused them and made changes before running the tests again.
+The final test suite was executed across Chromium, Firefox, and WebKit.
 
 ## Tools Used
 
-- ChatGPT – Learning and debugging assistance.
-- Playwright – Automation testing.
-- TypeScript – Writing test scripts.
-- VS Code – Development environment.
+- ChatGPT - Learning, explanations, and debugging assistance.
+- Playwright - Browser and API automation.
+- TypeScript - Test script development.
+- Node.js and npm - Project environment and dependency management.
+- Visual Studio Code - Development environment.
+- GitHub - Source code hosting.
