@@ -30,8 +30,8 @@ await page.locator('input[name="password"]').fill(password);
         'https://parabank.parasoft.com/parabank/services/bank/transfer',
         {
             params: {
-                fromAccountId: 61629,
-                toAccountId: 61740,
+              fromAccountId: 13344,
+              toAccountId: 35877,
                 amount: 1
             },
             headers: {
@@ -50,8 +50,9 @@ await page.locator('input[name="password"]').fill(password);
     expect(response.status()).toBe(200);
 
   expect(responseBody).toContain(
-    'Successfully transferred $1 from account #61629 to account #61740'
+    'Successfully transferred $1 from account #13344 to account #35877'
 );
+
 
     console.log('Fund transfer test passed!');
 });
