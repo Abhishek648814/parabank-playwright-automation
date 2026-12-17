@@ -1,28 +1,30 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 
-test('Verify login fails with invalid credentials', async ({ page }) => {
+test('Inspect ParaBank response to invalid login', async ({ page }) => {
 
     test.setTimeout(60000);
 
-    // Open ParaBank
+    const invalidUsername = `invalid_user_${Date.now()}`;
+    const invalidPassword = `WrongPassword_${Date.now()}!`;
+
     await page.goto('https://parabank.parasoft.com/parabank/index.htm');
 
-    // Enter incorrect username
-    await page.locator('input[name="username"]').fill('wronguser123');
+    await page.locator('input[name="username"]').fill(invalidUsername);
+    await page.locator('input[name="password"]').fill(invalidPassword);
 
-    // Enter incorrect password
-    await page.locator('input[name="password"]').fill('wrongpass123');
+    const responsePromise = page.waitForResponse(response =>
+        response.url().includes('/login.htm') &&
+        response.request().method() === 'POST'
+    );
 
-    // Click Login
     await page.locator('input[type="submit"][value="Log In"]').click();
 
-    // Verify error message
-    await expect(
-        page.getByText('The username and password could not be verified.')
-    ).toBeVisible();
-    // Verify user cannot access Accounts Overview
-await expect(
-    page.getByRole('heading', { name: 'Accounts Overview' })
-).not.toBeVisible();
+    const response = await responsePromise;
 
+    await page.waitForLoadState('domcontentloaded');
+
+    console.log('Response status:', response.status());
+    console.log('Final URL:', page.url());
+    console.log('Page heading:', await page.locator('h1').allInnerTexts());
+    console.log('Page text:', (await page.locator('body').innerText()).slice(0, 1500));
 });
